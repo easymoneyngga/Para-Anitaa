@@ -1,0 +1,150 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.canvas {
+    width: 360px;
+    height: 600px;
+    background-image: url('fotos/fondo.jfif');
+    background-size: cover;
+    background-position: center;
+    position: relative; 
+    border: 8px solid white;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    overflow: hidden; 
+}
+
+/* --- REPRODUCTOR DE MÚSICA (IMAGEN) --- */
+.musica-control {
+    position: absolute;
+    top: 345px;
+    right: 40px;
+    z-index: 20;
+    cursor: pointer;
+}
+.icono-musica {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.3));
+}
+.girar { animation: girando 3s linear infinite; }
+@keyframes girando { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* --- CARTA EXPANDIBLE (ORDENADA) --- */
+.contenedor-carta {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    z-index: 30;
+}
+.sobre {
+    width: 70px;
+    height: 50px;
+    background: #fff;
+    border: 1px solid #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+.sobre:hover { transform: scale(1.1); }
+.sello { color: #d63384; font-size: 18px; }
+
+.carta-texto {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 250px;
+    background: #fff;
+    padding: 25px;
+    font-family: 'Dancing Script', cursive;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transform: scale(0);
+    transform-origin: bottom right;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 31;
+    border-top: 4px solid #d63384;
+}
+.decoracion-carta { width: 30px; height: 2px; background: #ddd; margin-bottom: 10px; }
+.carta-texto h3 { margin-bottom: 10px; color: #333; font-size: 20px; }
+.carta-texto p { font-size: 16px; line-height: 1.4; color: #444; margin-bottom: 10px; }
+.firma { text-align: right; font-weight: bold; color: #d63384; }
+
+/* Estado cuando se hace clic */
+.abierta .sobre { opacity: 0; transform: scale(0); }
+.abierta .carta-texto { transform: scale(1) translate(-20px, -20px); }
+
+/* --- LÓGICA TOUCH --- */
+.touch-container { position: relative; cursor: pointer; overflow: hidden; }
+.capa-negra {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #000; color: #fff;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 9px; font-weight: bold; text-transform: uppercase;
+    z-index: 10; transition: opacity 0.4s ease;
+}
+.revelado { opacity: 0; pointer-events: none; }
+
+/* --- ELEMENTOS DE TU SCRAPBOOK --- */
+.film-strip {
+    position: absolute;
+    top: 20px; left: 10px;
+    background: #111; padding: 10px 10px 5px 10px;
+    transform: rotate(-3deg); z-index: 2;
+}
+.f-img { width: 80px; height: 60px; margin-bottom: 5px; display: block; }
+.f-img img { width: 100%; height: 100%; object-fit: cover; }
+.film-text { color: white; font-family: 'Permanent Marker', cursive; font-size: 8px; text-align: center; }
+
+.boleto-blanco {
+    position: absolute;
+    top: 260px; left: 15px; width: 85px; height: 100px;
+    background: #fff; color: #333; padding: 10px; text-align: center;
+    transform: rotate(2deg); cursor: pointer; z-index: 12;
+    font-family: 'Special Elite', cursive; box-shadow: 3px 3px 10px rgba(0,0,0,0.2);
+    display: flex; flex-direction: column; justify-content: center;
+}
+.boleto-blanco::before, .boleto-blanco::after {
+    content: ''; position: absolute; left: -5px; width: 10px; height: 10px;
+    background: #555; border-radius: 50%;
+}
+.boleto-blanco::before { top: 20%; }
+.boleto-blanco::after { bottom: 20%; }
+
+#mensaje-ticket {
+    font-size: 10px; font-weight: bold; border-top: 1px dashed #ccc;
+    border-bottom: 1px dashed #ccc; padding: 10px 0; line-height: 1.2;
+}
+
+.camara-box { position: absolute; top: 50px; right: 5px; width: 220px; }
+.visor { position: absolute; top: 43px; left: 16px; width: 110px; height: 85px; z-index: 1; }
+#foto-visor { width: 100%; height: 100%; object-fit: cover; }
+.camara-asset { width: 100%; position: relative; z-index: 2; pointer-events: none; }
+
+.nota {
+    position: absolute; bottom: 80px; right: 20px;
+    background: white; padding: 15px; width: 130px;
+    text-align: center; font-family: 'Dancing Script', cursive;
+    transform: rotate(5deg); z-index: 5; cursor: pointer;
+}
+.hidden { display: none; }
+
+.texto-lindo { position: absolute; top: 282px; right: 35px; font-family: 'Dancing Script', cursive; font-size: 16px; color: rgba(0,0,0,0.6); }
+.sticker-hora { position: absolute; top: 300px; right: 30px; font-size: 30px; font-weight: bold; opacity: 0.6; }
+.peluche { position: absolute; bottom: 15px; left: 15px; width: 100px; transform: rotate(-10deg); z-index: 4; }
+
+@keyframes vibrar {
+    0% { transform: rotate(2deg) scale(1); }
+    50% { transform: rotate(-2deg) scale(1.1); }
+    100% { transform: rotate(2deg) scale(1); }
+}

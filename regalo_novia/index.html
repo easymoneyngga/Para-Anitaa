@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Anita ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="canvas">
+        
+        <div class="musica-control" onclick="toggleMusica()">
+            <img src="fotos/icono.png" id="disco" class="icono-musica" alt="Play">
+            <audio id="miMusica" loop>
+                <source src="fotos/musica.mp3" type="audio/mpeg">
+
+            </audio>
+        </div>
+
+        <div class="columna-izquierda">
+            <div class="film-strip">
+                <div class="touch-container f-img" onclick="revelarElemento(this)">
+                    <div class="capa-negra">touch</div>
+                    <img src="fotos/1.jpeg">
+                </div>
+                <div class="touch-container f-img" onclick="revelarElemento(this)">
+                    <div class="capa-negra">touch</div>
+                    <img src="fotos/2.jpeg">
+                </div>
+                <div class="touch-container f-img" onclick="revelarElemento(this)">
+                    <div class="capa-negra">touch</div>
+                    <img src="fotos/3.jpeg">
+                </div>
+                <p class="film-text">OUR MOMENTS</p>
+            </div>
+
+            <div class="boleto-blanco" onclick="cobrarBeso(this)">
+                <div class="capa-negra">touch</div>
+                <div class="corte-ticket"></div>
+                <p id="mensaje-ticket">ADMIT ONE: SURPRISE</p>
+                <div class="corte-ticket-bottom"></div>
+            </div>
+        </div>
+
+        <div class="contenedor-carta" onclick="abrirCarta()">
+            <div class="sobre" id="sobre">
+                <span class="sello">❤</span>
+            </div>
+            <div class="carta-texto" id="carta">
+                <div class="decoracion-carta"></div>
+                <h3>Para mi niña:</h3>
+                <p>Espero te guste lo hice con la intención de recordarte lo mucho que te amo.</p>
+                <p>"Amar no es mirarse el uno al otro; es mirar juntos en la misma dirección." ❤️</p>
+                <p>— Antoine de Saint-Exupéry.</p>
+                <p class="firma">Con amor, Yo</p>
+            </div>
+        </div>
+
+        <div class="camara-box">
+            <div class="visor touch-container" onclick="revelarCamara(this)">
+                <div class="capa-negra">touch</div>
+                <img src="fotos/principal.jpeg" id="foto-visor">
+            </div>
+            <img src="fotos/camara.png" class="camara-asset">
+        </div>
+
+        <div class="nota" onclick="revelarNota()">
+            <span class="chincheta">📌</span>
+            <p id="txt-1">Click aqui</p>
+            <p id="txt-2" class="hidden">Tqm gracias por todo mi niña</p>
+        </div>
+
+        <div class="texto-lindo">siempre serás mi</div>
+        <div class="sticker-hora">11:11</div>
+        
+        <img src="fotos/peluche.png" class="peluche">
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
